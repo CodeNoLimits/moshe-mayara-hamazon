@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SHOUK - Catalogue</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7a1040",
+                        "background-light": "#f8f6f7",
+                        "background-dark": "#211118",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-[#FDF5F0] dark:bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full flex-col group/design-root">
+<div class="layout-container flex h-full grow flex-col">
+<header class="sticky top-0 z-10 flex flex-col bg-gradient-to-r from-[#7B1041] to-[#9A2A55] text-white shadow-md">
+<div class="flex items-center justify-between px-4 py-3 sm:px-6">
+<div class="flex items-center gap-2">
+<svg class="h-8 w-8" fill="none" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<circle cx="50" cy="50" fill="white" r="48"></circle>
+<path d="M50 28C50 28 58 28 62 32C66 36 66 42 66 42C66 42 66 50 62 54C58 58 50 58 50 58M50 28C50 28 42 28 38 32C34 36 34 42 34 42C34 42 34 50 38 54C42 58 50 58 50 58M50 58V72M50 72C50 72 58 72 62 68C66 64 66 58 66 58M50 72C50 72 42 72 38 68C34 64 34 58 34 58" stroke="#7B1041" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path>
+<circle cx="44" cy="48" fill="#7B1041" r="2"></circle>
+<circle cx="56" cy="48" fill="#7B1041" r="2"></circle>
+<circle cx="50" cy="42" fill="#7B1041" r="2"></circle>
+<circle cx="47" cy="36" fill="#7B1041" r="1.5"></circle>
+<circle cx="53" cy="36" fill="#7B1041" r="1.5"></circle>
+</svg>
+<h1 class="text-2xl font-black tracking-tighter">SHOUK</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/20">
+<span class="material-symbols-outlined text-white">shopping_bag</span>
+</button>
+<button class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/20">
+<span class="material-symbols-outlined text-white">menu</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1 px-4 py-5 sm:px-6 lg:px-8">
+<div class="mx-auto flex max-w-7xl flex-col gap-4">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<p class="text-4xl font-black tracking-[-0.033em] text-[#171114] dark:text-white">Catalogue</p>
+</div>
+<div class="sticky top-[72px] z-10 bg-[#FDF5F0] dark:bg-background-dark py-2">
+<div class="relative">
+<label class="flex h-12 w-full flex-col">
+<div class="flex w-full flex-1 items-stretch rounded-xl shadow-sm">
+<div class="flex items-center justify-center rounded-l-xl border-r-0 border-none bg-white dark:bg-gray-700 pl-4 text-gray-500 dark:text-gray-300">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input h-full w-full flex-1 resize-none overflow-hidden rounded-r-xl border-none bg-white dark:bg-gray-700 px-4 pl-2 text-base font-normal text-[#171114] dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-[#7B1041]/50 dark:focus:ring-white/50" placeholder="Rechercher un produit..." value=""/>
+</div>
+</label>
+</div>
+</div>
+<div class="flex gap-3 overflow-x-auto pb-2">
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-4">
+<p class="text-sm font-medium text-[#171114] dark:text-white">Catégorie</p>
+<span class="material-symbols-outlined text-[#171114] dark:text-white">expand_more</span>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-4">
+<p class="text-sm font-medium text-[#171114] dark:text-white">Provenance</p>
+<span class="material-symbols-outlined text-[#171114] dark:text-white">expand_more</span>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-4">
+<p class="text-sm font-medium text-[#171114] dark:text-white">Conditionnement</p>
+<span class="material-symbols-outlined text-[#171114] dark:text-white">expand_more</span>
+</button>
+</div>
+<div class="grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-4 sm:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
+<div class="flex flex-col gap-3 rounded-xl bg-[#FFE8EC] dark:bg-background-dark dark:border dark:border-gray-700 p-3 shadow-sm transition-shadow hover:shadow-md">
+<div class="relative w-full">
+<div class="w-full rounded-lg bg-cover bg-center bg-no-repeat aspect-square" data-alt="A bunch of fresh grape tomatoes on the vine" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDOKLJMM9YAQZZeS1r_BFAheNMBIskKDmHIoZ9QX0H9zDxeqe73sQEtwj_zxgHowXPFaYszVzfn9Xet1XFJgpyWDg3JxAUftYC3LQHAd3Quylcf9yTms4z8nFXgz2ADfEGQTekUs2G02bv1wP5gqoIhu33Rf_-9nADnhSjMLZVpG1hUtJEXOrwbm3w98ZvKaOr-boPurezhRHwJzNbJZbk-TwCSOcAlNKXrVN7MHHCj_w9_1J3yd4J2ol6GEwtaBz63_1xETP4cYgw");'></div>
+<button class="absolute -bottom-3 -right-2 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#E54879] bg-white dark:bg-gray-800 text-[#E54879] transition hover:bg-[#E54879] hover:text-white">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<div class="flex flex-col pt-2">
+<p class="text-base font-bold text-[#171114] dark:text-white">Tomate Grappe</p>
+<p class="text-sm text-gray-600 dark:text-gray-400">Producteur Local</p>
+<p class="text-sm font-medium text-[#171114] dark:text-white">€3.50 / kg</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 rounded-xl bg-[#FFE8EC] dark:bg-background-dark dark:border dark:border-gray-700 p-3 shadow-sm transition-shadow hover:shadow-md">
+<div class="relative w-full">
+<div class="w-full rounded-lg bg-cover bg-center bg-no-repeat aspect-square" data-alt="Round zucchinis on a wooden surface" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD0ajvd9oIEzKd2W9R_aYJzO6N6FqB4BJkCSr-l3VBbRHCzC4pQfV0TbCCkhr9Bfi6eEtD_XftmgsKo4OqSwyxR7FTUEQZMSq8zwJ86deXsoGrGu_ICrdfUT5eP3TcG0RK_xOft7h9Ot_n4mqB_tnJYH2YQh7V6LlACpBAmFyd125WJBhtzxlDb0uSVOoi8mjY7AIJ-vLrDwP-T_N0NBrgRuYbxJkVUA7Wg_TiVzFnaulZ3NyY4KlEiP8DCwXb2yrL-3oCjJKdMWBw");'></div>
+<button class="absolute -bottom-3 -right-2 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#E54879] bg-white dark:bg-gray-800 text-[#E54879] transition hover:bg-[#E54879] hover:text-white">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<div class="flex flex-col pt-2">
+<p class="text-base font-bold text-[#171114] dark:text-white">Courgette Ronde</p>
+<p class="text-sm text-gray-600 dark:text-gray-400">Provence, France</p>
+<p class="text-sm font-medium text-[#171114] dark:text-white">€2.80 / kg</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 rounded-xl bg-[#FFE8EC] dark:bg-background-dark dark:border dark:border-gray-700 p-3 shadow-sm transition-shadow hover:shadow-md">
+<div class="relative w-full">
+<div class="w-full rounded-lg bg-cover bg-center bg-no-repeat aspect-square" data-alt="A punnet of fresh Gariguette strawberries" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD28mUHRSV9HBGQoiloOfGR8tEmmiRcEKmrY-Z-bboveC7Dkz5iUWA8FxWDeG18OhqBlYt1OBd217LaTiXSaihD8uHrlZM4fmXcophSoO5UxgTCzNjJFXyPr4eaRWzSnjL_EQttl_EUQBai1m2RefpBlDwTOJ0TX3dA4DyaEfA7Tw6tyNNbOPfCQxVlRqawnYOO-NUKgZu8XAHDbckXYpQXCUnT4mJLZ9tcd-gp9Y_r79YfaD2JJWxKaINLIPIhsGcdMj9rDyE0wmo");'></div>
+<button class="absolute -bottom-3 -right-2 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#E54879] bg-white dark:bg-gray-800 text-[#E54879] transition hover:bg-[#E54879] hover:text-white">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<div class="flex flex-col pt-2">
+<p class="text-base font-bold text-[#171114] dark:text-white">Fraise Gariguette</p>
+<p class="text-sm text-gray-600 dark:text-gray-400">Sud-Ouest, France</p>
+<p class="text-sm font-medium text-[#171114] dark:text-white">€8.00 / kg</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 rounded-xl bg-[#FFE8EC] dark:bg-background-dark dark:border dark:border-gray-700 p-3 shadow-sm transition-shadow hover:shadow-md">
+<div class="relative w-full">
+<div class="w-full rounded-lg bg-cover bg-center bg-no-repeat aspect-square" data-alt="A bunch of white asparagus tied together" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBPJYcyld821YOb-TSO9oubqG61l7Oq4RzsVi3m8UmHkbYQj0FUclPrPXCgFqBypLP-rr2zGE3SaTreq6FAUz-RDnBQDar-fUoVxtBAjIq2tcLuwAEC4C9HFTGp5HmDG9wYATXqkfeLhDy1WHL2cermMEMSNeh9Q3xBYKYVX3PNwU9igAWamwNylma6sh5hyebyiohzF95fw-CM3B2QeIQB5c3mA-iBWG0vkFufzp6_Utwhil14z1UW4QEQpPFWmqfxS717-M0j6To");'></div>
+<button class="absolute -bottom-3 -right-2 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#E54879] bg-white dark:bg-gray-800 text-[#E54879] transition hover:bg-[#E54879] hover:text-white">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<div class="flex flex-col pt-2">
+<p class="text-base font-bold text-[#171114] dark:text-white">Asperge Blanche</p>
+<p class="text-sm text-gray-600 dark:text-gray-400">Landes, France</p>
+<p class="text-sm font-medium text-[#171114] dark:text-white">€9.50 / kg</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 rounded-xl bg-[#FFE8EC] dark:bg-background-dark dark:border dark:border-gray-700 p-3 shadow-sm transition-shadow hover:shadow-md">
+<div class="relative w-full">
+<div class="w-full rounded-lg bg-cover bg-center bg-no-repeat aspect-square" data-alt="A single shiny red bell pepper" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCkhsVVYATDJ0_bL8e8Q-W9YYX0DlPLhBV1FEE9ql85aDCd6gv3rCHHFtQdn4FWQOH3ALAk9N9TY3B0D4onAKkfd_sgH2Mg_Z5lrX4VlNT3d6c-TIYaoG7lj5apNSGynHccYMyzLDoBCVt3GXGmEtl0JhB9D2KKS4cF9fTLwJqug_BT1tICka2oTbOJJNYWSSQya1qaVCp4eH97AzMtsh3frkZmAEpN8ionva6AqFzKl0BpLEw6fKFNLrNyK3DGJpVoI69TgWEbwDU");'></div>
+<button class="absolute -bottom-3 -right-2 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#E54879] bg-white dark:bg-gray-800 text-[#E54879] transition hover:bg-[#E54879] hover:text-white">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<div class="flex flex-col pt-2">
+<p class="text-base font-bold text-[#171114] dark:text-white">Poivron Rouge</p>
+<p class="text-sm text-gray-600 dark:text-gray-400">Murcia, Espagne</p>
+<p class="text-sm font-medium text-[#171114] dark:text-white">€4.20 / kg</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 rounded-xl bg-[#FFE8EC] dark:bg-background-dark dark:border dark:border-gray-700 p-3 shadow-sm transition-shadow hover:shadow-md">
+<div class="relative w-full">
+<div class="w-full rounded-lg bg-cover bg-center bg-no-repeat aspect-square" data-alt="A large, glossy eggplant" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBa7Tj40eloMlK5_LURhXN2z51cvmCq0TTNYgkgYzvfyumpiqyleWP97fkG877tVkj83sGU8r_EeVP04qEBcJNlzSuvp-l9qTaWa-pwWeP4A1q3D9QKCQXQXq75aS6i29B_wSPTaZc5Z1osjXR6vv1oWB9Jx2n6OJcKTYx5QvGoa2W77lC0fqiFfWqIvwAtvh5K_W-3j-3VqJ-9hHinuW6WZAh53DuK1DLgH6e9-cN8uHwjrUIKObKuNWSWYBLQ7aVNTclDZlf-8E8");'></div>
+<button class="absolute -bottom-3 -right-2 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#E54879] bg-white dark:bg-gray-800 text-[#E54879] transition hover:bg-[#E54879] hover:text-white">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<div class="flex flex-col pt-2">
+<p class="text-base font-bold text-[#171114] dark:text-white">Aubergine</p>
+<p class="text-sm text-gray-600 dark:text-gray-400">Producteur Local</p>
+<p class="text-sm font-medium text-[#171114] dark:text-white">€3.10 / kg</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 rounded-xl bg-[#FFE8EC] dark:bg-background-dark dark:border dark:border-gray-700 p-3 shadow-sm transition-shadow hover:shadow-md">
+<div class="relative w-full">
+<div class="w-full rounded-lg bg-cover bg-center bg-no-repeat aspect-square" data-alt="Green lettuce head on a dark background" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBfU-kDHuHkMvgpr-T-HfeptVoq9ClPV0xquTwBTz3aIuxhrTM3d0U3ve6PpqH-V26vbcyZ5RpZtSGEHUpJRq5b7nDNS6r90rKSzc46lj2clj-1WwVCyWHqgw4Eir-G7-jKxqVXO4cnD6QO485uWT8cgQ6IBWC_GsnDIWCCPN_XUhrZ4K5z1cnHX2pMcVcBn7nfPGM1AOD9Th30xe4u1ufR5VBocI-lRHcDK4at0eviiQ8z_1NcJzeoqU1OCZlqH6cd5C0uXj2jSrY");'></div>
+<button class="absolute -bottom-3 -right-2 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#E54879] bg-white dark:bg-gray-800 text-[#E54879] transition hover:bg-[#E54879] hover:text-white">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<div class="flex flex-col pt-2">
+<p class="text-base font-bold text-[#171114] dark:text-white">Laitue</p>
+<p class="text-sm text-gray-600 dark:text-gray-400">Bretagne, France</p>
+<p class="text-sm font-medium text-[#171114] dark:text-white">€1.50 / pièce</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 rounded-xl bg-[#FFE8EC] dark:bg-background-dark dark:border dark:border-gray-700 p-3 shadow-sm transition-shadow hover:shadow-md">
+<div class="relative w-full">
+<div class="w-full rounded-lg bg-cover bg-center bg-no-repeat aspect-square" data-alt="A bunch of vibrant orange carrots with green tops" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB9yv63cM1LoJrBNZLJBfCLGvR1IMRvq2xhhmwDlu1XkQHqajJ04PgxG8-fi1hHHidcGvfSlWJr53MDakelrInZ7qwmTjZcTAEWoVFvv7MaZLaT-LPcK1qjOyyekrx6UfNhjkGIzy_0G2swI7dIYeNFFwGGQ8anz_bRkOOM9yS61YqXLo6x_K8lFwoCbcWcfGdQiWXO6P-TuZEdQuMYKy-NsYtQrMCrHOXbHJfGUqpz531dFNHXgfSV-Isp7DiqWvVeL6n21lo33O0");'></div>
+<button class="absolute -bottom-3 -right-2 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#E54879] bg-white dark:bg-gray-800 text-[#E54879] transition hover:bg-[#E54879] hover:text-white">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<div class="flex flex-col pt-2">
+<p class="text-base font-bold text-[#171114] dark:text-white">Carottes Fanes</p>
+<p class="text-sm text-gray-600 dark:text-gray-400">Normandie, France</p>
+<p class="text-sm font-medium text-[#171114] dark:text-white">€2.90 / botte</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<nav class="fixed bottom-0 left-0 right-0 z-10 border-t border-gray-200 bg-white/80 backdrop-blur-sm dark:border-gray-700 dark:bg-background-dark/80">
+<div class="mx-auto flex h-16 max-w-md items-center justify-around px-2">
+<a class="flex flex-col items-center justify-center gap-1 text-[#7B1041] dark:text-white" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span class="text-xs font-bold">Catalogue</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-gray-500 dark:text-gray-400" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-xs font-medium">Panier</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-gray-500 dark:text-gray-400" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-xs font-medium">Commandes</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-gray-500 dark:text-gray-400" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="text-xs font-medium">Compte</span>
+</a>
+</div>
+</nav>
+</div>
+</body></html>

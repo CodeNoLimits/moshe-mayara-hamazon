@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SHOUK - Application de Commande Marché</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #7B1041;
+            --primary-medium: #9E2761;
+            --accent-pink: #D4688A;
+            --light-pink: #F5C6D0;
+            --very-light-pink: #FFE8EC;
+            --background: #FDF5F0;
+            --white: #FFFFFF;
+            --text-dark: #2D1F24;
+            --yellow: #F5D547;
+            --success: #4CAF50;
+            --danger: #E53935;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--background);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Phone Frame */
+        .phone-frame {
+            width: 375px;
+            height: 812px;
+            background: var(--background);
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(123, 16, 65, 0.2);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 100%);
+            padding: 50px 20px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 0 0 25px 25px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23D4688A'/%3E%3Cellipse cx='50' cy='35' rx='8' ry='15' fill='%234a0d2d'/%3E%3C/svg%3E") center/contain no-repeat;
+            vertical-align: middle;
+            margin: 0 2px;
+        }
+
+        .menu-icon {
+            font-size: 24px;
+            color: var(--white);
+            cursor: pointer;
+        }
+
+        /* Content Area */
+        .content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+
+        /* Product Carousel */
+        .product-carousel {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding: 10px 0;
+            margin-bottom: 20px;
+        }
+
+        .product-carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .product-thumb {
+            min-width: 80px;
+            height: 80px;
+            background: var(--light-pink);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .product-thumb:hover {
+            transform: scale(1.05);
+        }
+
+        /* Search Bar */
+        .search-bar {
+            background: var(--light-pink);
+            border-radius: 25px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            color: var(--text-dark);
+            outline: none;
+        }
+
+        .search-bar input::placeholder {
+            color: var(--accent-pink);
+        }
+
+        .search-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            cursor: pointer;
+        }
+
+        /* Action Buttons */
+        .action-btn {
+            background: var(--primary-dark);
+            color: var(--white);
+            border: none;
+            border-radius: 25px;
+            padding: 15px 25px;
+            font-size: 16px;
+            font-weight: 500;
+            width: 100%;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background: var(--primary-medium);
+            transform: translateY(-2px);
+        }
+
+        .action-btn.secondary {
+            background: var(--accent-pink);
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-chip {
+            background: var(--very-light-pink);
+            color: var(--primary-dark);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .filter-chip:hover, .filter-chip.active {
+            border-color: var(--primary-dark);
+            background: var(--light-pink);
+        }
+
+        /* Product List */
+        .product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .product-card {
+            background: var(--very-light-pink);
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .product-image {
+            width: 60px;
+            height: 60px;
+            background: var(--light-pink);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: var(--primary-dark);
+            font-size: 16px;
+        }
+
+        .product-price {
+            color: var(--accent-pink);
+            font-weight: 500;
+        }
+
+        .add-btn {
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border: 2px solid var(--accent-pink);
+            border-radius: 50%;
+            color: var(--accent-pink);
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .add-btn:hover {
+            background: var(--accent-pink);
+            color: var(--white);
+        }
+
+        /* Quantity Badge */
+        .qty-badge {
+            background: var(--accent-pink);
+            color: var(--white);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Order Summary */
+        .summary-section {
+            background: var(--very-light-pink);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .summary-label {
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        /* Pre-order Items */
+        .preorder-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--light-pink);
+        }
+
+        .preorder-item:last-child {
+            border-bottom: none;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--accent-pink);
+            border-radius: 50%;
+        }
+
+        .item-icon {
+            font-size: 20px;
+        }
+
+        .item-name {
+            flex: 1;
+            color: var(--text-dark);
+        }
+
+        /* Margin Display */
+        .margin-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-top: 2px solid var(--light-pink);
+            margin-top: 10px;
+        }
+
+        .margin-label {
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .margin-value {
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        /* Comments Box */
+        .comments-box {
+            background: var(--very-light-pink);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .comments-box textarea {
+            width: 100%;
+            border: none;
+            background: transparent;
+            resize: none;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text-dark);
+            outline: none;
+        }
+
+        /* Action Button Row */
+        .btn-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-row .action-btn {
+            flex: 1;
+        }
+
+        .action-btn.danger {
+            background: var(--danger);
+        }
+
+        /* Footer Navigation */
+        .footer-nav {
+            background: var(--primary-dark);
+            padding: 15px 20px 30px;
+            display: flex;
+            justify-content: space-around;
+            border-radius: 25px 25px 0 0;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: var(--light-pink);
+            font-size: 12px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .nav-item.active, .nav-item:hover {
+            color: var(--white);
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        /* Screen Labels */
+        .screen-label {
+            text-align: center;
+            color: var(--primary-dark);
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 10px;
+            padding: 5px 15px;
+            background: var(--light-pink);
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .phone-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 800px) {
+            body {
+                flex-direction: column;
+                align-items: center;
+            }
+            .phone-frame {
+                width: 100%;
+                max-width: 375px;
+                height: auto;
+                min-height: 700px;
+            }
+        }
+
+        /* Delivery Info */
+        .delivery-info {
+            background: var(--white);
+            border: 2px solid var(--light-pink);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .delivery-info h4 {
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ÉCRAN 1: ACCUEIL -->
+    <div class="phone-wrapper">
+        <span class="screen-label">1. Accueil Client</span>
+        <div class="phone-frame">
+            <header class="header">
+                <div class="logo">SH<span></span>UK</div>
+                <div class="menu-icon">☰</div>
+            </header>
+            
+            <div class="content">
+                <h2 class="section-title">Produits du jour</h2>
+                
+                <div class="product-carousel">
+                    <div class="product-thumb">🍆</div>
+                    <div class="product-thumb">🍅</div>
+                    <div class="product-thumb">🍋</div>
+                    <div class="product-thumb">🥕</div>
+                    <div class="product-thumb">🥒</div>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" placeholder="Rechercher">
+                    <div class="search-icon">🔍</div>
+                </div>
+                
+                <button class="action-btn">Commander comme hier</button>
+                <button class="action-btn secondary">Mes favoris</button>
+            </div>
+            
+            <nav class="footer-nav">
+                <div class="nav-item active">
+                    <div class="nav-icon">🏠</div>
+                    <span>Accueil</span>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon">📋</div>
+                    <span>Catalogue</span>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon">📦</div>
+                    <span>Commandes</span>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon">📄</div>
+                    <span>Factures</span>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- ÉCRAN 2: CATALOGUE / PANIER -->
+    <div class="phone-wrapper">
+        <span class="screen-label">2. Catalogue</span>
+        <div class="phone-frame">
+            <header class="header">
+                <div class="logo">SH<span></span>UK</div>
+                <div class="menu-icon">☰</div>
+            </header>
+            
+            <div class="content">
+                <h2 class="section-title">Panier</h2>
+                
+                <div class="filters">
+                    <div class="filter-chip active">Catégorie</div>
+                    <div class="filter-chip">Provenance</div>
+                    <div class="filter-chip">Condi.</div>
+                </div>
+                
+                <div class="product-list">
+                    <div class="product-card">
+                        <div class="product-image">🍅</div>
+                        <div class="product-info">
+                            <div class="product-name">Tomates grappe</div>
+                            <div class="product-price">2,50 €/kg</div>
+                        </div>
+                        <button class="add-btn">+</button>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-image">🥒</div>
+                        <div class="product-info">
+                            <div class="product-name">Concombres</div>
+                            <div class="product-price">1,80 €/kg</div>
+                        </div>
+                        <button class="add-btn">+</button>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-image">🍆</div>
+                        <div class="product-info">
+                            <div class="product-name">Aubergines</div>
+                            <div class="product-price">3,20 €/kg</div>
+                        </div>
+                        <button class="add-btn">+</button>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-image">🥕</div>
+                        <div class="product-info">
+                            <div class="product-name">Carottes</div>
+                            <div class="product-price">1,50 €/kg</div>
+                        </div>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="footer-nav">
+                <div class="nav-item">
+                    <div class="nav-icon">🏠</div>
+                    <span>Accueil</span>
+                </div>
+                <div class="nav-item active">
+                    <div class="nav-icon">📋</div>
+                    <span>Catalogue</span>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon">📦</div>
+                    <span>Commandes</span>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon">📄</div>
+                    <span>Factures</span>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- ÉCRAN 3: RÉCAPITULATIF COMMANDE -->
+    <div class="phone-wrapper">
+        <span class="screen-label">3. Récapitulatif</span>
+        <div class="phone-frame">
+            <header class="header">
+                <div class="logo">SH<span></span>UK</div>
+                <div class="menu-icon">☰</div>
+            </header>
+            
+            <div class="content">
+                <h2 class="section-title">Récapitulatif</h2>
+                
+                <div class="product-list">
+                    <div class="product-card">
+                        <div class="product-image">🍅</div>
+                        <div class="product-info">
+                            <div class="product-name">Tomates grappe</div>
+                            <div class="product-price">5,00 €</div>
+                        </div>
+                        <span class="qty-badge">2x</span>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-image">🥒</div>
+                        <div class="product-info">
+                            <div class="product-name">Concombres</div>
+                            <div class="product-price">1,80 €</div>
+                        </div>
+                        <span class="qty-badge">1x</span>
+                    </div>
+                </div>
+                
+                <div class="delivery-info">
+                    <h4>Infos livraison</h4>
+                    <p style="color: var(--accent-pink); font-size: 14px;">
+                        📍 Restaurant Le Marché<br>
+                        12 Rue du Commerce, Paris<br>
+                        📞 06 12 34 56 78
+                    </p>
+                </div>
+                
+                <div class="summary-section">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span>Sous-total</span>
+                        <strong>6,80 €</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>Livraison</span>
+                        <strong>Offerte</strong>
+                    </div>
+                </div>
+                
+                <button class="action-btn">Envoyer commande</button>
+            </div>
+            
+            <nav class="footer-nav">
+                <div class="nav-item">
+                    <div class="nav-icon">🏠</div>
+                    <span>Accueil</span>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon">📋</div>
+                    <span>Catalogue</span>
+                </div>
+                <div class="nav-item active">
+                    <div class="nav-icon">📦</div>
+                    <span>Commandes</span>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon">📄</div>
+                    <span>Factures</span>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- ÉCRAN 4: PRÉ-COMMANDE ADMIN -->
+    <div class="phone-wrapper">
+        <span class="screen-label">4. Admin Pré-commande</span>
+        <div class="phone-frame">
+            <header class="header">
+                <div class="logo">SH<span></span>UK</div>
+                <div class="menu-icon">☰</div>
+            </header>
+            
+            <div class="content">
+                <h2 class="section-title">Pré-commande</h2>
+                <p style="color: var(--accent-pink); font-size: 14px; margin-bottom: 15px;">
+                    👤 Restaurant Le Marché • via WhatsApp
+                </p>
+                
+                <div class="summary-section">
+                    <div class="preorder-item">
+                        <span class="status-dot"></span>
+                        <span class="item-icon">🍅</span>
+                        <span class="item-name">Tomates grappe</span>
+                        <input type="text" value="2 kg" style="width: 60px; border: 1px solid var(--light-pink); border-radius: 8px; padding: 5px; text-align: center;">
+                    </div>
+                    <div class="preorder-item">
+                        <span class="status-dot"></span>
+                        <span class="item-icon">🥒</span>
+                        <span class="item-name">Concombre</span>
+                        <input type="text" value="1 kg" style="width: 60px; border: 1px solid var(--light-pink); border-radius: 8px; padding: 5px; text-align: center;">
+                    </div>
+                    <div class="preorder-item">
+                        <span class="status-dot"></span>
+                        <span class="item-icon">🍆</span>
+                        <span class="item-name">Aubergines</span>
+                        <input type="text" value="3 kg" style="width: 60px; border: 1px solid var(--light-pink); border-radius: 8px; padding: 5px; text-align: center;">
+                    </div>
+                    
+                    <div class="margin-row">
+                        <span class="margin-label">Marge estimée</span>
+                        <span class="margin-value">12,50 €</span>
+                    </div>
+                </div>
+                
+                <div class="comments-box">
+                    <textarea rows="3" placeholder="Commentaires admin..."></textarea>
+                </div>
+                
+                <div class="btn-row">
+                    <button class="action-btn">Valider</button>
+                    <button class="action-btn danger">Refuser</button>
+                </div>
+            </div>
+            
+            <nav class="footer-nav">
+                <div class="nav-item">
+                    <div class="nav-icon">🏠</div>
+                    <span>Accueil</span>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon">📋</div>
+                    <span>Catalogue</span>
+                </div>
+                <div class="nav-item active">
+                    <div class="nav-icon">📦</div>
+                    <span>Commandes</span>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon">📄</div>
+                    <span>Factures</span>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+</body>
+</html>

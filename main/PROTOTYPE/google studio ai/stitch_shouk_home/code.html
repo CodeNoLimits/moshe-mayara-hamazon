@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SHOUK - Accueil</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+      }
+      .material-symbols-outlined.fill {
+        font-variation-settings: 'FILL' 1;
+      }
+      body {
+        font-family: 'Poppins', sans-serif;
+      }
+    </style>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#7B1041",
+              "secondary": "#D4688A",
+              "background-light": "#FDF5F0",
+              "background-dark": "#2C2C2C",
+              "card-light": "#FFE8EC",
+              "card-dark": "#3D3D3D",
+              "text-light": "#2C2C2C",
+              "text-dark": "#FFFFFF",
+              "icon-dark": "#FFFFFF",
+            },
+            fontFamily: {
+              "display": ["Poppins", "sans-serif"]
+            },
+            borderRadius: {
+              "DEFAULT": "15px",
+              "lg": "25px",
+              "xl": "3rem",
+              "full": "9999px"
+            },
+            boxShadow: {
+                'soft': '0 4px 15px 0 rgba(0, 0, 0, 0.05)',
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative mx-auto flex h-auto min-h-screen w-full max-w-md flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="flex flex-1 flex-col justify-between pb-24">
+<div class="flex flex-col">
+<!-- Header -->
+<header class="flex items-center justify-between whitespace-nowrap bg-gradient-to-b from-[#7B1041] to-[#9A2B5E] px-6 py-6 rounded-b-lg">
+<div class="flex items-center gap-2 text-white">
+<svg fill="none" height="28" viewbox="0 0 104 28" width="104" xmlns="http://www.w3.org/2000/svg">
+<path d="M16.8906 27.6094C12.8281 27.6094 9.53125 26.5469 7 24.4219C4.46875 22.2969 3.17188 19.3594 3.17188 15.6094V0.515625H8.71875V15.3281C8.71875 18 9.60938 19.9844 11.3906 21.2812C13.2031 22.5469 15.3906 23.1719 17.9531 23.1719H19.7344V27.6094H16.8906Z" fill="white"></path>
+<path d="M37.8906 27.6094H32.3438V0.515625H37.8906V27.6094Z" fill="white"></path>
+<path d="M57.9219 27.6094H43.9531V22.4531L51.8906 10.7344H43.9531V6.04688H57.2656V11.1094L49.4219 22.9219H57.9219V27.6094Z" fill="white"></path>
+<path d="M78.6094 27.6094H73.0625V17.0156L66.7969 27.6094H60.4219V0.515625H65.9688V11.1094L72.2344 0.515625H78.6094V27.6094Z" fill="white"></path>
+<path d="M100.828 27.6094H87.1406V22.4531L95.0781 10.7344H87.1406V6.04688H100.172V11.1094L92.3281 22.9219H100.828V27.6094Z" fill="white"></path>
+<path d="M22.0312 14C22.0312 16.3594 22.75 18.2969 24.1875 19.8125C25.625 21.3281 27.4219 22.0938 29.5781 22.0938C31.7344 22.0938 33.5312 21.3281 34.9688 19.8125C36.4062 18.2969 37.125 16.3594 37.125 14C37.125 11.6406 36.4062 9.70312 34.9688 8.1875C33.5312 6.67188 31.7344 5.90625 29.5781 5.90625C27.4219 5.90625 25.625 6.67188 24.1875 8.1875C22.75 9.70312 22.0312 11.6406 22.0312 14ZM26.25 14C26.25 12.8906 26.5938 12.0156 27.2812 11.375C27.9688 10.7031 28.7188 10.375 29.5312 10.375C30.3438 10.375 31.0938 10.7031 31.7812 11.375C32.4688 12.0156 32.8125 12.8906 32.8125 14C32.8125 15.0781 32.4688 15.9531 31.7812 16.625C31.0938 17.2656 30.3438 17.625 29.5312 17.625C28.7188 17.625 27.9688 17.2656 27.2812 16.625C26.5938 15.9531 26.25 15.0781 26.25 14Z" fill="white"></path>
+<path d="M29.5938 0.53125C29.0781 0.53125 28.6094 0.734375 28.1875 1.14062C27.7656 1.54688 27.5625 2.01562 27.5625 2.54688C27.5625 3.04688 27.7656 3.5 28.1875 3.90625C28.6094 4.3125 29.0781 4.51562 29.5938 4.51562C30.0781 4.51562 30.5469 4.3125 30.9688 3.90625C31.3906 3.5 31.5938 3.04688 31.5938 2.54688C31.5938 2.01562 31.3906 1.54688 30.9688 1.14062C30.5469 0.734375 30.0781 0.53125 29.5938 0.53125Z" fill="white"></path>
+</svg>
+</div>
+<button class="flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-white/20 text-white">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</button>
+</header>
+<!-- Body Content -->
+<main class="flex flex-col gap-4 p-6">
+<!-- Products of the day -->
+<h2 class="text-text-light dark:text-text-dark text-xl font-bold leading-tight tracking-[-0.015em]">Produits du jour</h2>
+<div class="flex overflow-x-auto [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden -mx-6 px-6">
+<div class="flex items-stretch gap-4">
+<div class="flex min-w-24 flex-col gap-3 rounded-lg bg-card-light dark:bg-card-dark p-4 text-center shadow-soft">
+<div class="flex h-16 w-16 items-center justify-center self-center rounded-full bg-white dark:bg-background-dark text-4xl">🍅</div>
+<p class="text-text-light dark:text-text-dark text-sm font-medium leading-normal">Tomates</p>
+</div>
+<div class="flex min-w-24 flex-col gap-3 rounded-lg bg-card-light dark:bg-card-dark p-4 text-center shadow-soft">
+<div class="flex h-16 w-16 items-center justify-center self-center rounded-full bg-white dark:bg-background-dark text-4xl">🥬</div>
+<p class="text-text-light dark:text-text-dark text-sm font-medium leading-normal">Artichauts</p>
+</div>
+<div class="flex min-w-24 flex-col gap-3 rounded-lg bg-card-light dark:bg-card-dark p-4 text-center shadow-soft">
+<div class="flex h-16 w-16 items-center justify-center self-center rounded-full bg-white dark:bg-background-dark text-4xl">🌿</div>
+<p class="text-text-light dark:text-text-dark text-sm font-medium leading-normal">Herbes</p>
+</div>
+<div class="flex min-w-24 flex-col gap-3 rounded-lg bg-card-light dark:bg-card-dark p-4 text-center shadow-soft">
+<div class="flex h-16 w-16 items-center justify-center self-center rounded-full bg-white dark:bg-background-dark text-4xl">🥕</div>
+<p class="text-text-light dark:text-text-dark text-sm font-medium leading-normal">Carottes</p>
+</div>
+<div class="flex min-w-24 flex-col gap-3 rounded-lg bg-card-light dark:bg-card-dark p-4 text-center shadow-soft">
+<div class="flex h-16 w-16 items-center justify-center self-center rounded-full bg-white dark:bg-background-dark text-4xl">🧅</div>
+<p class="text-text-light dark:text-text-dark text-sm font-medium leading-normal">Poireaux</p>
+</div>
+</div>
+</div>
+<!-- Search Bar -->
+<div class="py-4">
+<label class="flex flex-col min-w-40 h-14 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-full h-full shadow-soft bg-card-light dark:bg-card-dark">
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-full text-text-light dark:text-text-dark focus:outline-none focus:ring-2 focus:ring-primary/50 border-none bg-transparent h-full placeholder:text-secondary px-6 text-base font-medium" placeholder="Rechercher un produit..." value=""/>
+<div class="text-white flex border-none bg-secondary items-center justify-center px-4 rounded-full m-1.5">
+<span class="material-symbols-outlined text-2xl">search</span>
+</div>
+</div>
+</label>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col items-stretch gap-4 pt-2">
+<button class="flex h-14 min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full bg-primary px-5 text-base font-bold leading-normal text-white shadow-soft">
+<span class="truncate">Commander comme hier</span>
+</button>
+<button class="flex h-14 min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full bg-secondary px-5 text-base font-bold leading-normal text-white shadow-soft">
+<span class="truncate">Mes favoris</span>
+</button>
+</div>
+</main>
+</div>
+</div>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 right-0 z-10 mx-auto max-w-md border-t border-gray-200/50 bg-white/80 dark:border-white/10 dark:bg-background-dark/80 backdrop-blur-sm rounded-t-lg">
+<div class="flex h-20 items-center justify-around px-2">
+<a class="flex flex-col items-center gap-1 text-primary dark:text-white" href="#">
+<span class="material-symbols-outlined fill text-2xl">home</span>
+<span class="text-xs font-semibold">Accueil</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-500 dark:text-gray-400" href="#">
+<span class="material-symbols-outlined text-2xl">menu_book</span>
+<span class="text-xs font-medium">Catalogue</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-500 dark:text-gray-400" href="#">
+<span class="material-symbols-outlined text-2xl">receipt_long</span>
+<span class="text-xs font-medium">Commandes</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-500 dark:text-gray-400" href="#">
+<span class="material-symbols-outlined text-2xl">request_quote</span>
+<span class="text-xs font-medium">Factures</span>
+</a>
+</div>
+</nav>
+</div>
+</div>
+</body></html>
